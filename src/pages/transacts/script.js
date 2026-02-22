@@ -19,5 +19,9 @@ if (email) {
 } else {
     auth()
 }
-let transacts =  JSON.parse(localStorage.getItem("transactions")) || []
-render(transacts, tbody, Transactions)
+let transacts = JSON.parse(localStorage.getItem("transactions")) || []
+transacts.forEach(item => {
+    if (item.userId == email.id) {
+        render(transacts, tbody, Transactions)
+    }
+})

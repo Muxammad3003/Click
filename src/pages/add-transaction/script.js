@@ -34,6 +34,7 @@ form.onsubmit = (e) => {
         type: select.value,
         sum: fn.get("amount"),
         date: new Date().toISOString().slice(0, 10),
+        userId:id.id
     }
     transactions.push(transact)
 

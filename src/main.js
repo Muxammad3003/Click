@@ -3,7 +3,6 @@ import { header } from "./libs/header";
 import { auth, logOut } from "./libs/logOut";
 import { render } from "./libs/render";
 import { Card} from "./component/Card";
-import { transactions } from "./db/db";
 import { Transactions } from "./component/Transactions";
 header()
 
@@ -15,6 +14,7 @@ let exit = document.querySelector(".header_img")
 let email = JSON.parse(localStorage.getItem("email"))
 let fullname = document.querySelector(".fullname")
 fullname.textContent = email.fullname
+
 exit.onclick = () => {
     logOut()
 }
@@ -26,9 +26,14 @@ if (email) {
 
 axios.get(`${API_URL}?userId=${email.id}`)
 .then(res=>{
-    console.log(res)
-    console.log(res.data)
     render(res.data.slice(0,4), cardBox, Card)
 }
 )
- render(transactions, tbody, Transactions)
+let transacts = JSON.parse(localStorage.getItem("transactions")) || []
+transacts.forEach(item => {
+    if (item.userId == email.id) {
+        render(transacts, tbody, Transactions)
+    }
+})
+
+
