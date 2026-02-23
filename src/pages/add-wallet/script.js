@@ -17,15 +17,6 @@ form.onsubmit = (e) => {
     let fn = new FormData(form)
     let check = true
 
-    inps.forEach(item => {
-        if (!regex[item.name].test(fn.get(item.name))) {
-            check = false
-            item.style.border = "2px solid red"
-        } else {
-            item.style.border = "1px solid #aaa"
-        }
-    })
-
     if (!check) return
 
     axios.post(`${API_wallets}?userId=${id.id}`, {
